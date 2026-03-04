@@ -19,7 +19,7 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]  // Ini yang membuat @/ mengacu ke root directory
+      "@/*": ["./src/*"] // Ini yang membuat @/ mengacu ke root directory
     }
   },
   "include": [

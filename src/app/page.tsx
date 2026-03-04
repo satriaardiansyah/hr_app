@@ -1,11 +1,17 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import axios from 'axios';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { useToast } from '@/hooks/use-toast';
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import axios from "axios";
+import { Button } from "../components/ui/button";
+import { toast } from "sonner";
+import { Toaster } from "../components/ui/sonner";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "../components/ui/card";
 
 interface User {
   id: number;
@@ -15,7 +21,6 @@ interface User {
 
 export default function HomePage() {
   const router = useRouter();
-  const { toast } = useToast();
   const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
@@ -24,28 +29,21 @@ export default function HomePage() {
 
   const getUserData = async () => {
     try {
-      const response = await axios.get('/api/user');
+      const response = await axios.get("/api/user");
       setUser(response.data.user);
     } catch (error) {
-      console.error('Error fetching user data:', error);
+      console.error("Error fetching user data:", error);
     }
   };
 
   const handleLogout = async () => {
     try {
-      await axios.post('/api/auth/logout');
-      toast({
-        title: 'Berhasil!',
-        description: 'Anda telah logout',
-      });
-      router.push('/login');
+      await axios.post("/api/auth/logout");
+      toast.success("Logout berhasil");
+      router.push("/login");
       router.refresh();
     } catch (error) {
-      toast({
-        title: 'Error!',
-        description: 'Gagal logout',
-        variant: 'destructive',
-      });
+      toast.error("Gagal logout");
     }
   };
 
@@ -62,9 +60,14 @@ export default function HomePage() {
           <CardContent>
             {user && (
               <div className="space-y-4">
-                <p>Selamat datang, <span className="font-bold">{user.name}</span>!</p>
+                <p>
+                  Selamat datang, <span className="font-bold">{user.name}</span>
+                  !
+                </p>
                 <p>Email: {user.email}</p>
-                <p>Status: <span className="text-green-600">Aktif</span></p>
+                <p>
+                  Status: <span className="text-green-600">Aktif</span>
+                </p>
               </div>
             )}
           </CardContent>

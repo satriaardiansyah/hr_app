@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "@/components/ui/toaster";
+import { Toaster } from "../components/ui/sonner";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "JWT Auth App",
+  title: "HR APP",
   description: "Authentication with JWT, Next.js, and PostgreSQL",
 };
 
@@ -22,7 +22,7 @@ export default function RootLayout({
         suppressHydrationWarning={true} // Tambahkan ini
       >
         {children}
-        <Toaster />
+        <Toaster richColors position="top-right" />
       </body>
     </html>
   );

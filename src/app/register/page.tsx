@@ -1,33 +1,41 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import * as z from 'zod';
-import axios from 'axios';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
-import { useToast } from '@/hooks/use-toast';
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import axios from "axios";
+import { Button } from "../../components/ui/button";
+import { Input } from "../../components/ui/input";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "../../components/ui/card";
+import { Label } from "../../components/ui/label";
+import { toast } from "sonner";
 
-const registerSchema = z.object({
-  name: z.string().min(3, 'Nama minimal 3 karakter'),
-  email: z.string().email('Email tidak valid'),
-  password: z.string().min(6, 'Password minimal 6 karakter'),
-  confirmPassword: z.string().min(6, 'Password minimal 6 karakter'),
-}).refine((data) => data.password === data.confirmPassword, {
-  message: "Password tidak cocok",
-  path: ["confirmPassword"],
-});
+const registerSchema = z
+  .object({
+    name: z.string().min(3, "Nama minimal 3 karakter"),
+    email: z.string().email("Email tidak valid"),
+    password: z.string().min(6, "Password minimal 6 karakter"),
+    confirmPassword: z.string().min(6, "Password minimal 6 karakter"),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Password tidak cocok",
+    path: ["confirmPassword"],
+  });
 
 type RegisterForm = z.infer<typeof registerSchema>;
 
 export default function RegisterPage() {
   const router = useRouter();
-  const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
 
   const {
@@ -41,25 +49,18 @@ export default function RegisterPage() {
   const onSubmit = async (data: RegisterForm) => {
     setIsLoading(true);
     try {
-      const response = await axios.post('/api/auth/register', {
+      const response = await axios.post("/api/auth/register", {
         name: data.name,
         email: data.email,
         password: data.password,
       });
-      
-      toast({
-        title: 'Berhasil!',
-        description: response.data.message,
-      });
-      
-      router.push('/');
+
+      toast.success(response.data.message || "Registrasi berhasil");
+
+      router.push("/");
       router.refresh();
     } catch (error: any) {
-      toast({
-        title: 'Error!',
-        description: error.response?.data?.error || 'Terjadi kesalahan',
-        variant: 'destructive',
-      });
+      toast.error(error.response?.data?.error || "Terjadi kesalahan");
     } finally {
       setIsLoading(false);
     }
@@ -78,11 +79,7 @@ export default function RegisterPage() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="name">Nama Lengkap</Label>
-              <Input
-                id="name"
-                placeholder="John Doe"
-                {...register('name')}
-              />
+              <Input id="name" placeholder="John Doe" {...register("name")} />
               {errors.name && (
                 <p className="text-sm text-red-500">{errors.name.message}</p>
               )}
@@ -93,7 +90,7 @@ export default function RegisterPage() {
                 id="email"
                 type="email"
                 placeholder="email@example.com"
-                {...register('email')}
+                {...register("email")}
               />
               {errors.email && (
                 <p className="text-sm text-red-500">{errors.email.message}</p>
@@ -105,10 +102,12 @@ export default function RegisterPage() {
                 id="password"
                 type="password"
                 placeholder="******"
-                {...register('password')}
+                {...register("password")}
               />
               {errors.password && (
-                <p className="text-sm text-red-500">{errors.password.message}</p>
+                <p className="text-sm text-red-500">
+                  {errors.password.message}
+                </p>
               )}
             </div>
             <div className="space-y-2">
@@ -117,19 +116,21 @@ export default function RegisterPage() {
                 id="confirmPassword"
                 type="password"
                 placeholder="******"
-                {...register('confirmPassword')}
+                {...register("confirmPassword")}
               />
               {errors.confirmPassword && (
-                <p className="text-sm text-red-500">{errors.confirmPassword.message}</p>
+                <p className="text-sm text-red-500">
+                  {errors.confirmPassword.message}
+                </p>
               )}
             </div>
           </CardContent>
           <CardFooter className="flex flex-col space-y-4">
             <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? 'Loading...' : 'Daftar'}
+              {isLoading ? "Loading..." : "Daftar"}
             </Button>
             <p className="text-sm text-center">
-              Sudah punya akun?{' '}
+              Sudah punya akun?{" "}
               <Link href="/login" className="text-blue-600 hover:underline">
                 Login
               </Link>

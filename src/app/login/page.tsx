@@ -7,8 +7,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import axios from "axios";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Button } from "../../components/ui/button";
+import { Input } from "../../components/ui/input";
 import {
   Card,
   CardContent,
@@ -16,9 +16,10 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import { useToast } from "@/hooks/use-toast";
+} from "../../components/ui/card";
+import { Label } from "../../components/ui/label";
+import { toast } from "sonner";
+import { Toaster } from "../../components/ui/sonner";
 
 const loginSchema = z.object({
   email: z.string().email("Email tidak valid"),
@@ -29,7 +30,6 @@ type LoginForm = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
   const router = useRouter();
-  const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
 
   const {
@@ -45,20 +45,12 @@ export default function LoginPage() {
     try {
       const response = await axios.post("/api/auth/login", data);
 
-      toast({
-        title: "Berhasil!",
-        description: response.data.message,
-        variant: "success",
-      });
+      toast.success(response.data.message);
 
-      router.push("/");
+      router.push("/dashboard");
       router.refresh();
     } catch (error: any) {
-      toast({
-        title: "Error!",
-        description: error.response?.data?.error || "Terjadi kesalahan",
-        variant: "destructive",
-      });
+      toast.error(error.response?.data?.error || "Terjadi kesalahan");
     } finally {
       setIsLoading(false);
     }
