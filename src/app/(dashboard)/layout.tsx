@@ -1,5 +1,5 @@
-import { Sidebar } from "../../../components/shared/sidebar";
-import { Navbar } from "../../../components/shared/navbar";
+import { Sidebar } from "../../components/shared/sidebar";
+import { Navbar } from "../../components/shared/navbar";
 
 export default function DashboardLayout({
   children,
